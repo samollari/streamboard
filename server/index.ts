@@ -12,8 +12,8 @@ const app = express();
 const server = createServer(app);
 const io = new Server(server);
 
-// app.use('/', express.static(join(__dirname, '../build')));
-app.use('/', express.static('./build/'));
+app.use("/", express.static(join(__dirname, "../public")));
+// app.use("/", express.static("./public/"));
 
 io.on('connection', (socket: Socket) => {
     console.log(`${socket.id.substr(0, 8)} connected`);
