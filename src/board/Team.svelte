@@ -79,6 +79,7 @@
         font-size: 24px;
         font-variant: small-caps;
         font-family: 'Roboto Condensed', sans-serif;
+        line-height: 0.67;
     }
 
     .score {

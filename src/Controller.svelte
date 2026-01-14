@@ -51,6 +51,13 @@
         });   // Request game state from server
     }
 
+    function changeGID(event: Event) {
+        const newGID = (<HTMLInputElement>event.target).value;
+        let url = new URL(location.href);
+        url.searchParams.set('gid', newGID);
+        location.replace(url.href);
+    }
+
     socket.on('fullState', (thisGID: string, gameState: GameState) => { // Receive full state from server
         console.log('fullState', {gid: thisGID, state: gameState});
         if (thisGID != gid) return; // Only pay attention to our game
@@ -223,6 +230,16 @@
                 <div class="row">
                     <div class="col-md">
                         <h5>Shared</h5>
+                        <div class="mb-3">
+                            <label for="gid" class="form-label">Game ID</label>
+                            <input
+                                id="gid"
+                                type="text"
+                                placeholder="GID"
+                                value={gid}
+                                on:change={changeGID}
+                            />
+                        </div>
                         <div class="mb-3 form-check">
                             <input
                                 type="checkbox"

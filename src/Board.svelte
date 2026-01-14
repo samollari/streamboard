@@ -57,15 +57,16 @@
     
     let statusColor = StatusColor.INFO;
     let statusText = 'Connecting';
-    $: connectionGood = statusColor == StatusColor.SUCCESS;
+    $: connectionGood = appState && statusColor == StatusColor.SUCCESS;
     
     /** Period with ordinal (1st, 2nd, 3rd, 4th)*/
-    $: period = ordinal(appState.time.period);
+    $: period = appState ? ordinal(appState?.time.period) : '';
     /** Formatted game time */
-    $: time = appState.time.time != undefined ? (typeof appState.time.time == 'string' ? appState.time.time : timeToString(appState.time.time)) : null;
+    $: time = appState?.time.time != undefined ? (typeof appState.time.time == 'string' ? appState.time.time : timeToString(appState.time.time)) : null;
     /** Down & Distance or Flag or penalty */
-    $: play = appState.flag ? 'FLAG' : false || appState.home.flag || appState.away.flag || appState.play;
+    $: play = appState?.flag ? 'FLAG' : false || appState?.home.flag || appState?.away.flag || appState?.play;
 </script>
+{@debug appState}
 
 <div class="scoreboard">
     <div class="board"> <!-- Main scoreboard -->
